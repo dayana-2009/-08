@@ -208,14 +208,27 @@ checkboxes.forEach(cb => {
   });
 });
 
-// === СКРОЛЛ ПРОГРЕСС-БАРА ===
+// === КНОПКА НАВЕРХ, ПРОГРЕСС-БАР И АКТИВНОЕ МЕНЮ ===
+const toTop = document.getElementById('toTop');
+if (toTop) {
+  toTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
 window.addEventListener('scroll', () => {
   const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
   const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-  const scrolled = (winScroll / height) * 100;
-  document.querySelector('.progress').style.width = scrolled + '%';
   
-  // Хайлайт активного пункта меню
+  const progress = document.querySelector('.progress');
+  if (progress && height > 0) {
+    progress.style.width = (winScroll / height) * 100 + '%';
+  }
+
+  if (toTop) {
+    toTop.classList.toggle('show', winScroll > 400);
+  }
+  
   const sections = document.querySelectorAll('section');
   const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
   

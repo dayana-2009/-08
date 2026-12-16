@@ -18,7 +18,7 @@
 </div>
 <div class="grain" aria-hidden="true"></div>
 
-<!-- МЕНЮ КАК НА СКРИНШОТЕ -->
+<!-- ШАПКА -->
 <header class="nav">
   <a class="brand" href="#hero">
     <span class="brand-mark">08</span>
@@ -226,21 +226,18 @@
       </div>
 
       <div class="quiz-container card reveal" id="quizContainer">
-        <!-- Стартовый экран -->
         <div class="quiz-start" id="quizStart">
           <h3>Готовы?</h3>
           <p class="muted small">Ответьте на 5 вопросов, чтобы узнать свой результат.</p>
           <button class="btn btn-p" onclick="startQuiz()">Начать тест →</button>
         </div>
 
-        <!-- Экран вопроса -->
         <div class="quiz-question hidden" id="quizQuestion">
           <div class="quiz-progress-text"><span id="qCount">Вопрос 1 из 5</span></div>
           <h3 id="qText">Текст вопроса</h3>
           <div class="options" id="qOptions"></div>
         </div>
 
-        <!-- Результат -->
         <div class="quiz-result hidden" id="quizResult">
           <h3>Тест завершен!</h3>
           <div class="result-score"><span id="qScore">0</span>/5</div>
@@ -298,6 +295,9 @@
     </div>
   </section>
 </main>
+
+<!-- КНОПКА НАВЕРХ -->
+<button class="to-top" id="toTop" aria-label="Прокрутить наверх">↑</button>
 
 <script src="script.js"></script>
 </body>
