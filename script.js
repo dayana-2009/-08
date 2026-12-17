@@ -129,6 +129,8 @@ function updateLecUI() {
       btn.textContent = 'Отметить лекцию прочитанной';
     }
   });
+
+  updateStateUI();
 }
 
 window.toggleLec = function(head) {
@@ -146,6 +148,36 @@ window.toggleLecRead = function(id) {
   saveReadLectures(read);
   updateLecUI();
 };
+
+// === 00. СОСТОЯНИЕ / ПРОГРЕСС ===
+function updateStateUI() {
+  const read = getReadLectures();
+  const totalLectures = 7;
+  const readCount = read.length;
+  const lecPct = totalLectures ? Math.round((readCount / totalLectures) * 100) : 0;
+
+  const planCbs = document.querySelectorAll('.plan-cb');
+  const totalPlan = planCbs.length;
+  const donePlan = Array.from(planCbs).filter(cb => cb.checked).length;
+
+  const totalItems = totalLectures + totalPlan;
+  const doneItems = readCount + donePlan;
+  const totalPct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
+
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+  set('lecturesPercent', lecPct);
+  set('lecturesDoneCount', readCount);
+  set('totalLecturesCount', totalLectures);
+  const lp = document.getElementById('lecturesProgressBar');
+  if (lp) lp.style.width = lecPct + '%';
+
+  set('totalPercent', totalPct);
+  set('planDoneCount', donePlan);
+  set('totalPlanCount', totalPlan);
+  const tp = document.getElementById('totalProgressBar');
+  if (tp) tp.style.width = totalPct + '%';
+}
 
 // === 06. ЛЕГКИЙ ТЕСТ ===
 const quizQuestions = [
@@ -260,6 +292,7 @@ checkboxes.forEach(cb => {
   if (localStorage.getItem('plan_' + cb.id) === 'true') cb.checked = true;
   cb.addEventListener('change', (e) => {
     localStorage.setItem('plan_' + e.target.id, e.target.checked);
+    updateStateUI();
   });
 });
 
@@ -300,10 +333,10 @@ window.addEventListener('scroll', () => {
   });
 });
 
-// Инициализация лекций при загрузке
+// Инициализация при загрузке
 document.addEventListener('DOMContentLoaded', () => {
   updateLecUI();
-  // Первую лекцию можно сразу открыть для удобства
+  updateStateUI();
   const firstLec = document.querySelector('.lec-item');
   if (firstLec) firstLec.classList.add('active');
 });

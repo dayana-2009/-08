@@ -29,6 +29,7 @@
   </a>
   
   <nav class="nav-links">
+    <a href="#state">Состояние</a>
     <a href="#map" class="active">Карта</a>
     <a href="#frameworks">Фреймворки</a>
     <a href="#career">Карьера</a>
@@ -76,6 +77,35 @@
           </div>
         </div>
         <p class="hero-note"><b>Главная мысль:</b> фреймворки приходят и уходят, а сильная база HTML, CSS и JavaScript остаётся с вами навсегда.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 00. СОСТОЯНИЕ -->
+  <section id="state" class="section">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">00 · ПРОГРЕСС</span>
+        <h2>Состояние <span class="grad-text">обучения</span></h2>
+        <p class="lead">Сколько процентов курса уже изучено: прочитанные лекции и выполненные шаги плана на 90 дней.</p>
+      </div>
+      <div class="state-cards reveal">
+        <div class="card">
+          <h3>Изучено лекций</h3>
+          <div class="big-progress">
+            <span id="lecturesPercent">0</span><span class="percent-sign">%</span>
+          </div>
+          <div class="progress-bar"><div id="lecturesProgressBar" class="progress-fill"></div></div>
+          <p class="muted small">Прочитано: <span id="lecturesDoneCount">0</span> из <span id="totalLecturesCount">7</span></p>
+        </div>
+        <div class="card">
+          <h3>Общий прогресс</h3>
+          <div class="big-progress">
+            <span id="totalPercent">0</span><span class="percent-sign">%</span>
+          </div>
+          <div class="progress-bar"><div id="totalProgressBar" class="progress-fill"></div></div>
+          <p class="muted small">План 90 дней: <span id="planDoneCount">0</span> из <span id="totalPlanCount">9</span></p>
+        </div>
       </div>
     </div>
   </section>
