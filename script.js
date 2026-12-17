@@ -61,14 +61,16 @@ function renderProfession(key) {
   `;
 }
 
-profTabs.addEventListener('click', (e) => {
-  if (e.target.classList.contains('prof-btn')) {
-    document.querySelectorAll('.prof-btn').forEach(btn => btn.classList.remove('active'));
-    e.target.classList.add('active');
-    renderProfession(e.target.dataset.target);
-  }
-});
-renderProfession('layout');
+if (profTabs) {
+  profTabs.addEventListener('click', (e) => {
+    if (e.target.classList.contains('prof-btn')) {
+      document.querySelectorAll('.prof-btn').forEach(btn => btn.classList.remove('active'));
+      e.target.classList.add('active');
+      renderProfession(e.target.dataset.target);
+    }
+  });
+  renderProfession('layout');
+}
 
 // === 03. ГЕНЕРАТОР ИДЕЙ ===
 const ideas = [
@@ -89,10 +91,63 @@ function generateIdea() {
   ideaTags.innerHTML = random.tags.map(t => `<span>${t}</span>`).join('');
 }
 
-document.getElementById('newIdeaBtn').addEventListener('click', generateIdea);
-generateIdea();
+if (document.getElementById('newIdeaBtn')) {
+  document.getElementById('newIdeaBtn').addEventListener('click', generateIdea);
+  generateIdea();
+}
 
-// === 04. ЛЕГКИЙ ТЕСТ ===
+// === 05. ЛЕКЦИИ: АККОРДЕОН И ПРОЧИТАНО ===
+const LEC_STORAGE = 'lecture8_read_lectures';
+
+function getReadLectures() {
+  try {
+    const data = JSON.parse(localStorage.getItem(LEC_STORAGE));
+    return Array.isArray(data) ? data : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveReadLectures(arr) {
+  localStorage.setItem(LEC_STORAGE, JSON.stringify(arr));
+}
+
+function updateLecUI() {
+  const read = getReadLectures();
+  const countEl = document.getElementById('lecReadCount');
+  if (countEl) countEl.textContent = read.length;
+
+  document.querySelectorAll('.lec-item').forEach(item => {
+    const id = +item.dataset.lec;
+    const btn = item.querySelector('.lec-read-btn');
+    if (!btn) return;
+    if (read.includes(id)) {
+      btn.classList.add('done');
+      btn.textContent = '✓ Лекция прочитана';
+    } else {
+      btn.classList.remove('done');
+      btn.textContent = 'Отметить лекцию прочитанной';
+    }
+  });
+}
+
+window.toggleLec = function(head) {
+  const item = head.parentElement;
+  item.classList.toggle('active');
+};
+
+window.toggleLecRead = function(id) {
+  let read = getReadLectures();
+  if (read.includes(id)) {
+    read = read.filter(x => x !== id);
+  } else {
+    read.push(id);
+  }
+  saveReadLectures(read);
+  updateLecUI();
+};
+
+// === 06. ЛЕГКИЙ ТЕСТ ===
 const quizQuestions = [
   {
     q: "Что такое HTML?",
@@ -134,14 +189,14 @@ const qCount = document.getElementById('qCount');
 const qScore = document.getElementById('qScore');
 const qMsg = document.getElementById('qMsg');
 
-function startQuiz() {
+window.startQuiz = function() {
   currentQ = 0;
   score = 0;
   quizStart.classList.add('hidden');
   quizResult.classList.add('hidden');
   quizQuestion.classList.remove('hidden');
   renderQuestion();
-}
+};
 
 function renderQuestion() {
   canAnswer = true;
@@ -194,10 +249,10 @@ function showResult() {
   else qMsg.textContent = "Есть пробелы. Рекомендуем повторить основы.";
 }
 
-function resetQuiz() {
+window.resetQuiz = function() {
   quizResult.classList.add('hidden');
   quizStart.classList.remove('hidden');
-}
+};
 
 // === ПЛАН НА 90 ДНЕЙ (Сохранение) ===
 const checkboxes = document.querySelectorAll('.plan-cb');
@@ -243,4 +298,12 @@ window.addEventListener('scroll', () => {
       link.classList.add('active');
     }
   });
+});
+
+// Инициализация лекций при загрузке
+document.addEventListener('DOMContentLoaded', () => {
+  updateLecUI();
+  // Первую лекцию можно сразу открыть для удобства
+  const firstLec = document.querySelector('.lec-item');
+  if (firstLec) firstLec.classList.add('active');
 });

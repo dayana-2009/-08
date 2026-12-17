@@ -33,6 +33,7 @@
     <a href="#frameworks">Фреймворки</a>
     <a href="#career">Карьера</a>
     <a href="#portfolio">Портфолио</a>
+    <a href="#lectures">Лекции</a>
     <a href="#test">Тест</a>
     <a href="#plan" class="nav-cta">План 90 дней</a>
   </nav>
@@ -49,12 +50,12 @@
         <h1>Кем стать во <span class="grad-text">фронтенде</span></h1>
         <p class="lead">Вы уже умеете верстать, оживлять интерфейс и работать с API. Теперь разберёмся, как эти навыки складываются в профессию: какие бывают роли, зачем нужны фреймворки и как выстроить рост от Junior к Senior.</p>
         <div class="hero-actions">
-          <a class="btn btn-p" href="#map">Выбрать направление →</a>
+          <a class="btn btn-p" href="#lectures">К лекциям курса →</a>
           <a class="btn btn-g" href="#plan">План на 90 дней</a>
         </div>
         <div class="stats">
+          <div class="stat"><b>7</b><span>лекций курса</span></div>
           <div class="stat"><b>4</b><span>фреймворка</span></div>
-          <div class="stat"><b>4</b><span>ступени карьеры</span></div>
           <div class="stat"><b>90</b><span>дней до старта</span></div>
         </div>
       </div>
@@ -216,11 +217,548 @@
     </div>
   </section>
 
-  <!-- ТЕСТ -->
-  <section id="test" class="section bg-darker">
+  <!-- ВСЕ 7 ЛЕКЦИЙ КУРСА -->
+  <section id="lectures" class="section bg-darker">
     <div class="wrap">
       <div class="head reveal">
-        <span class="eyebrow">05 · ПРОВЕРКА ЗНАНИЙ</span>
+        <span class="eyebrow">05 · БАЗА ЗНАНИЙ</span>
+        <h2>Все 7 лекций <span class="grad-text">курса</span></h2>
+        <p class="lead">Полный конспект курса: от основ HTML и JavaScript до публикации сайта, работы с API и архитектуры. Нажмите на лекцию, чтобы раскрыть материал.</p>
+        <div class="lec-progress-line" style="margin-top:14px; font-family:var(--mono); font-size:.85rem; color:var(--muted);">
+          Прочитано лекций: <b id="lecReadCount" style="color:var(--lime)">0</b> из 7
+        </div>
+      </div>
+
+      <div class="lec-accordion reveal" id="lecAccordion">
+
+        <!-- ЛЕКЦИЯ 1 -->
+        <div class="lec-item" data-lec="1">
+          <div class="lec-head" onclick="toggleLec(this)">
+            <span class="lec-num">01</span>
+            <div class="lec-head-title">
+              <h3>Основы HTML: структура, теги и элементы</h3>
+              <span class="muted small">Документ, форматирование текста, блочные и строчные элементы, изображения</span>
+            </div>
+            <span class="lec-chevron">›</span>
+          </div>
+          <div class="lec-body">
+            <div class="lec-inner">
+              <h4>Структура HTML-документа</h4>
+              <table class="lec-table">
+                <thead><tr><th>Элемент</th><th>Назначение</th></tr></thead>
+                <tbody>
+                  <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Объявляет современный стандарт. Всегда первая строка.</td></tr>
+                  <tr><td><code>&lt;html lang="ru"&gt;</code></td><td>Корневой элемент; <code>lang</code> помогает поисковикам и скринридерам.</td></tr>
+                  <tr><td><code>&lt;head&gt;</code></td><td>Служебная информация: кодировка, заголовок, стили. Не видна пользователю.</td></tr>
+                  <tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>Кодировка. Без неё будут «кракозябры» вместо кириллицы.</td></tr>
+                  <tr><td><code>&lt;meta name="viewport"&gt;</code></td><td>Корректное отображение на мобильных устройствах.</td></tr>
+                  <tr><td><code>&lt;title&gt;</code></td><td>Текст во вкладке браузера и в результатах поиска.</td></tr>
+                  <tr><td><code>&lt;body&gt;</code></td><td>Всё видимое содержимое страницы.</td></tr>
+                </tbody>
+              </table>
+              <p><strong>Одиночные (пустые) теги</strong> не имеют закрывающего тега: <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code>.</p>
+
+              <h4>Заголовки, абзацы и форматирование текста</h4>
+              <pre><code>&lt;h1&gt;Название сайта&lt;/h1&gt;
+&lt;h2&gt;Раздел&lt;/h2&gt;
+&lt;h3&gt;Подраздел&lt;/h3&gt;
+&lt;h4&gt;Подподраздел&lt;/h4&gt;
+&lt;p&gt;Это абзац текста. Браузер сам добавляет отступы вокруг него.&lt;/p&gt;
+&lt;p&gt;Второй абзац.&lt;/p&gt;
+Внутри абзаца можно сделать перенос строки: &lt;br&gt;
+текст продолжится с новой строки
+Горизонтальная разделительная линия:
+&lt;hr&gt;
+
+&lt;b&gt;Жирный (визуально)&lt;/b&gt;
+&lt;strong&gt;важный (смысловое выделение)&lt;/strong&gt;
+&lt;i&gt;Курсив (визуально)&lt;/i&gt;
+&lt;em&gt;акцент (смысловое выделение)&lt;/em&gt;
+&lt;mark&gt;выделение маркером&lt;/mark&gt;
+&lt;del&gt;Зачёркнутый (удалённый текст)&lt;/del&gt;
+&lt;ins&gt;вставленный текст&lt;/ins&gt;
+&lt;sub&gt;нижний индекс&lt;/sub&gt; H&lt;sub&gt;2&lt;/sub&gt;O
+&lt;sup&gt;верхний индекс&lt;/sup&gt; x&lt;sup&gt;2&lt;/sup&gt;
+&lt;code&gt;фрагмент кода&lt;/code&gt;
+&lt;pre&gt;
+  предварительно отформатированный текст с сохранением пробелов
+&lt;/pre&gt;
+&lt;blockquote&gt;Длинная цитата с указанием источника&lt;/blockquote&gt;
+&lt;q&gt;Короткая строчная цитата&lt;/q&gt;</code></pre>
+
+              <h4>Правила вложенности</h4>
+              <p><strong>Неправильно:</strong> <code>&lt;p&gt;&lt;strong&gt;Жирный и &lt;em&gt;курсив&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;</code></p>
+              <p><strong>Правильно:</strong> <code>&lt;p&gt;&lt;strong&gt;Жирный&lt;/strong&gt; и &lt;em&gt;курсив&lt;/em&gt;&lt;/p&gt;</code></p>
+
+              <h4>Блочные и строчные элементы</h4>
+              <table class="lec-table">
+                <thead><tr><th>Тип</th><th>Поведение</th></tr></thead>
+                <tbody>
+                  <tr><td>Блочные</td><td>Занимают всю ширину, начинаются с новой строки.</td></tr>
+                  <tr><td>Строчные</td><td>Занимают только своё содержимое, в потоке текста.</td></tr>
+                </tbody>
+              </table>
+              <p>Универсальные «контейнеры без смысла»: <code>&lt;div&gt;</code> — блочный контейнер (для группировки и стилей), <code>&lt;span&gt;</code> — строчный контейнер.</p>
+
+              <h4>Изображения</h4>
+              <ul>
+                <li><code>src</code> — путь к файлу.</li>
+                <li><code>alt</code> — обязательный альтернативный текст! Показывается, если картинка не загрузилась.</li>
+                <li><code>width</code> / <code>height</code> — размер в пикселях.</li>
+              </ul>
+
+              <button class="lec-read-btn" onclick="toggleLecRead(1)">Отметить лекцию прочитанной</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ЛЕКЦИЯ 2 -->
+        <div class="lec-item" data-lec="2">
+          <div class="lec-head" onclick="toggleLec(this)">
+            <span class="lec-num">02</span>
+            <div class="lec-head-title">
+              <h3>Семантика и структура сайта (Портфолио)</h3>
+              <span class="muted small">header, nav, main, section, article, формы и footer на практике</span>
+            </div>
+            <span class="lec-chevron">›</span>
+          </div>
+          <div class="lec-body">
+            <div class="lec-inner">
+              <h4>Пример полноценной HTML-страницы (Портфолио)</h4>
+              <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;meta name="description" content="Портфолио веб-разработчика Ивана Иванова"&gt;
+    &lt;title&gt;Иван Иванов — веб-разработчик&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;!-- ШАПКА --&gt;
+    &lt;header&gt;
+        &lt;nav&gt;
+            &lt;a href="#about"&gt;Обо мне&lt;/a&gt;
+            &lt;a href="#skills"&gt;Навыки&lt;/a&gt;
+            &lt;a href="#projects"&gt;Проекты&lt;/a&gt;
+            &lt;a href="#contacts"&gt;Контакты&lt;/a&gt;
+        &lt;/nav&gt;
+        &lt;h1&gt;Иван Иванов&lt;/h1&gt;
+        &lt;p&gt;Начинающий веб-разработчик&lt;/p&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;!-- ОБО МНЕ --&gt;
+        &lt;section id="about"&gt;
+            &lt;h2&gt;Обо мне&lt;/h2&gt;
+            &lt;img src="img/avatar.jpg" alt="Фото Ивана Иванова" width="200" height="200"&gt;
+            &lt;p&gt;Привет! Я изучаю &lt;strong&gt;веб-разработку&lt;/strong&gt; и создаю сайты на
+               &lt;em&gt;HTML и CSS&lt;/em&gt;.&lt;/p&gt;
+        &lt;/section&gt;
+
+        &lt;!-- НАВЫКИ --&gt;
+        &lt;section id="skills"&gt;
+            &lt;h2&gt;Навыки&lt;/h2&gt;
+            &lt;ul&gt;
+                &lt;li&gt;HTML5&lt;/li&gt;
+                &lt;li&gt;CSS3&lt;/li&gt;
+                &lt;li&gt;Основы JavaScript&lt;/li&gt;
+                &lt;li&gt;Git&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/section&gt;
+
+        &lt;!-- ПРОЕКТЫ --&gt;
+        &lt;section id="projects"&gt;
+            &lt;h2&gt;Мои проекты&lt;/h2&gt;
+            &lt;article&gt;
+                &lt;h3&gt;Сайт кофейни&lt;/h3&gt;
+                &lt;p&gt;Лендинг с меню и формой брони.&lt;/p&gt;
+                &lt;a href="#"&gt;Смотреть проект&lt;/a&gt;
+            &lt;/article&gt;
+            &lt;article&gt;
+                &lt;h3&gt;Блог о путешествиях&lt;/h3&gt;
+                &lt;p&gt;Многостраничный сайт с галереей.&lt;/p&gt;
+                &lt;a href="#"&gt;Смотреть проект&lt;/a&gt;
+            &lt;/article&gt;
+        &lt;/section&gt;
+
+        &lt;!-- КОНТАКТЫ --&gt;
+        &lt;section id="contacts"&gt;
+            &lt;h2&gt;Связаться со мной&lt;/h2&gt;
+            &lt;form action="#" method="POST"&gt;
+                &lt;label for="name"&gt;Имя&lt;/label&gt;
+                &lt;input type="text" id="name" name="name" required&gt;
+
+                &lt;label for="email"&gt;E-mail&lt;/label&gt;
+                &lt;input type="email" id="email" name="email" required&gt;
+
+                &lt;label for="msg"&gt;Сообщение&lt;/label&gt;
+                &lt;textarea id="msg" name="message" rows="4"&gt;&lt;/textarea&gt;
+
+                &lt;button type="submit"&gt;Отправить&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;!-- ПОДВАЛ --&gt;
+    &lt;footer&gt;
+        &lt;p&gt;© 2026 Иван Иванов. Учебный проект.&lt;/p&gt;
+    &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+              <h4>Что важно запомнить</h4>
+              <ul>
+                <li><code>&lt;header&gt;</code> — шапка сайта или раздела; <code>&lt;nav&gt;</code> — навигация со ссылками-якорями <code>href="#id"</code>.</li>
+                <li><code>&lt;main&gt;</code> — основное содержимое; внутри него секции <code>&lt;section id="..."&gt;</code> и карточки проектов <code>&lt;article&gt;</code>.</li>
+                <li><code>&lt;ul&gt;</code> и <code>&lt;li&gt;</code> — маркированный список навыков.</li>
+                <li>Форма: <code>label for="id"</code> связывается с <code>input id="..."</code>; <code>required</code> делает поле обязательным; <code>type="email"</code> проверяет формат почты.</li>
+                <li><code>&lt;footer&gt;</code> — подвал страницы.</li>
+              </ul>
+
+              <button class="lec-read-btn" onclick="toggleLecRead(2)">Отметить лекцию прочитанной</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ЛЕКЦИЯ 3 -->
+        <div class="lec-item" data-lec="3">
+          <div class="lec-head" onclick="toggleLec(this)">
+            <span class="lec-num">03</span>
+            <div class="lec-head-title">
+              <h3>Основы JavaScript: переменные, типы и условия</h3>
+              <span class="muted small">Подключение скриптов, let/const, типы данных, шаблонные строки, if/else</span>
+            </div>
+            <span class="lec-chevron">›</span>
+          </div>
+          <div class="lec-body">
+            <div class="lec-inner">
+              <h4>Что такое JavaScript?</h4>
+              <p>JS — язык программирования, который выполняется в браузере и позволяет:</p>
+              <ol>
+                <li>Реагировать на клики, ввод текста, прокрутку.</li>
+                <li>Менять HTML и CSS без перезагрузки страницы.</li>
+                <li>Проверять данные форм до отправки.</li>
+                <li>Загружать данные с сервера (погода, товары, комментарии).</li>
+                <li>Создавать слайдеры, игры, графики.</li>
+              </ol>
+              <p><strong>«Три кита» веб-страницы:</strong> HTML — структура, CSS — оформление, JS — поведение.</p>
+
+              <h4>Подключение скриптов</h4>
+              <p>Правильный способ — внешний файл с атрибутом <code>defer</code>:</p>
+              <pre><code>&lt;!-- перед закрывающим &lt;/body&gt; или в &lt;head&gt; --&gt;
+&lt;script src="js/script.js" defer&gt;&lt;/script&gt;</code></pre>
+              <table class="lec-table">
+                <thead><tr><th>Аспект</th><th>Пояснение</th></tr></thead>
+                <tbody>
+                  <tr><td><code>src="js/script.js"</code></td><td>Путь к файлу со скриптом.</td></tr>
+                  <tr><td><code>defer</code></td><td>Скрипт выполнится после полной загрузки HTML — элементы уже будут в DOM.</td></tr>
+                  <tr><td>Место в коде</td><td><code>defer</code> делает позицию непринципиальной, но <code>&lt;/body&gt;</code> или <code>&lt;head&gt;</code> — стандартные варианты.</td></tr>
+                </tbody>
+              </table>
+
+              <h4>Переменные: let и const</h4>
+              <pre><code>let age = 20; // можно менять
+age = 67;
+
+const name = "Жирный шрифт"; // константа, менять нельзя
+// name = "Курсив"; // ошибка!</code></pre>
+              <p><strong>Правило:</strong> всегда начинайте с <code>const</code>, переходите на <code>let</code>, только если значение действительно будет меняться.</p>
+
+              <h4>Типы данных</h4>
+              <pre><code>const text = "Сайй байна";         // строка
+const number = 67;                  // число
+const price = 0.0000002;            // дробное число
+const isActive = true;              // логический (true/false)
+const empty = null;                 // пустота
+let notSet;                         // ничего не задано (undefined)
+
+const user = { name: "Артур", age: 52 };
+console.log(user.name);             // Артур
+
+const skills = ["HTML", "CSS", "JS"]; // массив
+console.log(skills[0]);             // HTML
+console.log(skills.length);         // 3</code></pre>
+
+              <h4>Шаблонные строки и вывод в консоль</h4>
+              <pre><code>const name = "Ардан";
+const age = 25;
+
+// Старый способ (конкатенация, не рекомендуется)
+const msg1 = "Йоу, " + name + "! Тебе " + age + " лет";
+
+// Современный способ (шаблонная строка)
+const msg2 = `Йоу, ${name}! Тебе ${age} лет.`;
+
+// Главный инструмент отладки
+console.log("Проверка: ", 2 + 2);
+console.log(skills);</code></pre>
+
+              <h4>Условия</h4>
+              <pre><code>const hour = 14;
+if (hour &lt; 12) {
+  console.log("Всем доброе утро =)");
+} else if (hour &lt; 18) {
+  console.log("Всем добрый день =P");
+} else {
+  console.log("Всем добрый вечер =/");
+}</code></pre>
+
+              <button class="lec-read-btn" onclick="toggleLecRead(3)">Отметить лекцию прочитанной</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ЛЕКЦИЯ 4 -->
+        <div class="lec-item" data-lec="4">
+          <div class="lec-head" onclick="toggleLec(this)">
+            <span class="lec-num">04</span>
+            <div class="lec-head-title">
+              <h3>Публикация сайта: из компьютера в интернет</h3>
+              <span class="muted small">Путь запроса, URL, хостинг, DNS, домены, HTTPS и коды состояния</span>
+            </div>
+            <span class="lec-chevron">›</span>
+          </div>
+          <div class="lec-body">
+            <div class="lec-inner">
+              <h4>План лекции</h4>
+              <ol>
+                <li>Что происходит, когда мы вводим адрес сайта.</li>
+                <li>Анатомия URL.</li>
+                <li>Хостинг: где живут сайты.</li>
+                <li>Домены и DNS.</li>
+                <li>HTTPS и коды состояния.</li>
+                <li>Практика: три способа публикации.</li>
+                <li>Подключение собственного домена.</li>
+                <li>Обновление сайта и основы Git.</li>
+                <li>Типичные проблемы и их решения.</li>
+              </ol>
+
+              <h4>Что происходит, когда мы вводим адрес сайта</h4>
+              <ol>
+                <li>Вводим: <code>my-site.netlify.app</code></li>
+                <li>Браузер спрашивает DNS-сервер: «Какой IP-адрес у этого домена?»</li>
+                <li>DNS отвечает: «104.198.14.52»</li>
+                <li>Браузер устанавливает соединение с сервером и отправляет HTTP-запрос: <code>GET /</code></li>
+                <li>Сервер находит файл и отвечает: <code>200 OK + index.html</code></li>
+                <li>Браузер читает HTML, находит <code>&lt;link&gt;</code> и <code>&lt;script&gt;</code>, скачивает <code>style.css</code> и <code>script.js</code></li>
+                <li>Страница отрисована на экране</li>
+              </ol>
+
+              <h4>Участники процесса</h4>
+              <table class="lec-table">
+                <thead><tr><th>Участник</th><th>Роль</th><th>Аналогия</th></tr></thead>
+                <tbody>
+                  <tr><td>Клиент (браузер)</td><td>Запрашивает и отображает</td><td>Посетитель библиотеки</td></tr>
+                  <tr><td>Сервер</td><td>Хранит файлы и отдаёт их</td><td>Библиотекарь</td></tr>
+                  <tr><td>DNS</td><td>Переводит домен в IP-адрес</td><td>Телефонная книга</td></tr>
+                  <tr><td>Провайдер</td><td>Даёт доступ в интернет</td><td>Дорога до библиотеки</td></tr>
+                </tbody>
+              </table>
+              <p><strong>Важно:</strong> сервер — это просто компьютер, который работает 24/7 и подключён к интернету. При открытии сайта через Live Server (<code>127.0.0.1:5500</code>) ваш компьютер сам был сервером, но только для вас. «Опубликовать сайт» = положить файлы на чужой сервер, доступный всем.</p>
+
+              <h4>Анатомия URL</h4>
+              <p>Пример: <code>https://my-site.netlify.app/projects/web.html?lang=ru#skills</code></p>
+              <table class="lec-table">
+                <thead><tr><th>Часть</th><th>Что это</th><th>Пример</th></tr></thead>
+                <tbody>
+                  <tr><td>Протокол</td><td>Способ передачи данных</td><td><code>https://</code></td></tr>
+                  <tr><td>Домен</td><td>Имя сайта</td><td><code>my-site.netlify.app</code></td></tr>
+                  <tr><td>Путь</td><td>Папки на сервере</td><td><code>/projects/</code></td></tr>
+                  <tr><td>Файл</td><td>Конкретная страница</td><td><code>web.html</code></td></tr>
+                  <tr><td>Параметры</td><td>Данные для страницы после <code>?</code></td><td><code>?lang=ru</code></td></tr>
+                  <tr><td>Якорь</td><td>Место на странице после <code>#</code></td><td><code>#skills</code></td></tr>
+                </tbody>
+              </table>
+              <p><strong>Поддомены</strong> (уровни читаются справа налево): <code>my-site.netlify.app</code> — <code>.app</code> зона, <code>netlify</code> домен, <code>my-site</code> поддомен. Зона (<code>.ru</code>, <code>.com</code>, <code>.app</code>) — страна/тип; домен покупают; поддомен создаётся бесплатно владельцем.</p>
+
+              <h4>Хостинг: где живут сайты</h4>
+              <table class="lec-table">
+                <thead><tr><th>Тип</th><th>Что это</th><th>Для кого</th><th>Цена</th></tr></thead>
+                <tbody>
+                  <tr><td>Статический хостинг</td><td>Раздаёт готовые файлы (HTML/CSS/JS)</td><td>Наш случай</td><td>0</td></tr>
+                  <tr><td>Виртуальный</td><td>Один сервер на много сайтов</td><td>Сайты на WordPress/PHP</td><td>от ~100 ₽/мес</td></tr>
+                  <tr><td>VPS</td><td>Виртуальный сервер с полным доступом</td><td>Серьёзные проекты</td><td>от ~300 ₽/мес</td></tr>
+                  <tr><td>Выделенный сервер</td><td>Физический сервер целиком</td><td>Крупные сервисы</td><td>от ~5000 ₽/мес</td></tr>
+                </tbody>
+              </table>
+              <p>Для статики подходят бесплатные сервисы:</p>
+              <table class="lec-table">
+                <thead><tr><th>Сервис</th><th>Особенности</th></tr></thead>
+                <tbody>
+                  <tr><td>Netlify</td><td>Публикация перетаскиванием папки, свой поддомен <code>.netlify.app</code></td></tr>
+                  <tr><td>GitHub Pages</td><td>Публикация из репозитория кода, поддомен <code>.github.io</code></td></tr>
+                  <tr><td>Vercel</td><td>Похож на Netlify, популярен у разработчиков</td></tr>
+                  <tr><td>Cloudflare Pages</td><td>Быстрая доставка по миру</td></tr>
+                </tbody>
+              </table>
+
+              <h4>Домены и DNS</h4>
+              <p>DNS — «телефонная книга» интернета: связывает понятное имя с IP-адресом. Например, <code>my-site.netlify.app → 104.198.14.52</code>, <code>ya.ru → 77.88.55.242</code>. Проверить можно на <code>dnschecker.org</code>.</p>
+              <p>Свой домен покупают у регистратора (reg.ru, ru-central, namecheap.com). Цена: зона <code>.ru</code> ≈ 200–400 ₽/год, <code>.com</code> ≈ 1000–1500 ₽/год. Домен покупается на год и требует продления, затем привязывается к хостингу через DNS-записи.</p>
+
+              <h4>HTTP и HTTPS. Коды состояния</h4>
+              <p>HTTP передаёт данные открытым текстом, HTTPS — тот же HTTP + шифрование (SSL-сертификат). Сертификаты Let's Encrypt бесплатны и ставятся хостингами автоматически. Браузеры помечают HTTP-сайты как «небезопасные».</p>
+              <table class="lec-table">
+                <thead><tr><th>Код</th><th>Значение</th><th>Когда встретите</th></tr></thead>
+                <tbody>
+                  <tr><td>200</td><td>OK, всё успешно</td><td>Обычное открытие страницы</td></tr>
+                  <tr><td>301 / 302</td><td>Перенаправление</td><td>Переезд сайта, редирект на HTTPS</td></tr>
+                  <tr><td>404</td><td>Страница не найдена</td><td>Опечатка в адресе, файл удалён</td></tr>
+                  <tr><td>403</td><td>Доступ запрещён</td><td>Нет прав</td></tr>
+                  <tr><td>500</td><td>Ошибка сервера</td><td>Сервер упал</td></tr>
+                </tbody>
+              </table>
+
+              <button class="lec-read-btn" onclick="toggleLecRead(4)">Отметить лекцию прочитанной</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ЛЕКЦИЯ 5 -->
+        <div class="lec-item" data-lec="5">
+          <div class="lec-head" onclick="toggleLec(this)">
+            <span class="lec-num">05</span>
+            <div class="lec-head-title">
+              <h3>API, JSON и Fetch: обмен данными с сервером</h3>
+              <span class="muted small">Методы HTTP, JSON, асинхронные запросы, CORS и обработка ошибок</span>
+            </div>
+            <span class="lec-chevron">›</span>
+          </div>
+          <div class="lec-body">
+            <div class="lec-inner">
+              <h4>Что такое API и JSON</h4>
+              <p>API — интерфейс для обмена данными между программами. Основные методы HTTP: <code>GET</code> (получить), <code>POST</code> (создать), <code>PUT/PATCH</code> (обновить), <code>DELETE</code> (удалить).</p>
+              <p>JSON — текстовый формат обмена данными: ключи и строки в двойных кавычках, числа и <code>true/false/null</code> — без кавычек.</p>
+              <pre><code>const json = '{"name":"Ардан","age":17}';
+const user = JSON.parse(json);      // строка -> объект
+const text = JSON.stringify(user);  // объект -> строка</code></pre>
+
+              <h4>Fetch, промисы и async/await</h4>
+              <pre><code>async function loadUser() {
+  const response = await fetch("https://api.github.com/users/octocat");
+  const data = await response.json();
+  console.log(data.login, data.public_repos);
+}
+loadUser();</code></pre>
+
+              <h4>Заголовки и CORS</h4>
+              <p>Заголовки запроса: <code>Accept</code>, <code>Authorization</code>, <code>Content-Type</code>. Заголовки ответа: <code>Content-Type</code>, <code>Cache-Control</code>, <code>Access-Control-Allow-Origin</code>.</p>
+              <p><strong>CORS</strong> — механизм безопасности браузера: сервер должен явно разрешить источник через <code>Access-Control-Allow-Origin</code>.</p>
+
+              <h4>POST-запрос и обработка ошибок</h4>
+              <pre><code>async function createPost() {
+  try {
+    const response = await fetch("https://jsonplaceholder.typicode.com/posts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: "Запись", body: "Текст", userId: 1 })
+    });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    return await response.json();
+  } catch (error) {
+    console.error("Ошибка:", error);
+    return null;
+  }
+}</code></pre>
+              <p>Важно: <code>fetch</code> не отклоняет промис при ошибках 404/500 — нужно проверять <code>response.ok</code>.</p>
+
+              <button class="lec-read-btn" onclick="toggleLecRead(5)">Отметить лекцию прочитанной</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ЛЕКЦИЯ 6 -->
+        <div class="lec-item" data-lec="6">
+          <div class="lec-head" onclick="toggleLec(this)">
+            <span class="lec-num">06</span>
+            <div class="lec-head-title">
+              <h3>Компоненты, CSS-переменные, адаптив и доступность</h3>
+              <span class="muted small">Переиспользуемый UI, ARIA, кастомные свойства CSS, формы и валидация</span>
+            </div>
+            <span class="lec-chevron">›</span>
+          </div>
+          <div class="lec-body">
+            <div class="lec-inner">
+              <h4>Компоненты интерфейса</h4>
+              <p>Компонент — переиспользуемый блок с собственной разметкой, стилями и логикой. Его преимущества: переиспользование, изоляция, понятная структура проекта.</p>
+
+              <h4>Доступность (a11y)</h4>
+              <ul>
+                <li>Для меню-бургера: <code>aria-expanded</code>, <code>aria-controls</code>, <code>aria-label</code>.</li>
+                <li>Для модального окна: <code>role="dialog"</code>, <code>aria-modal="true"</code>, закрытие по Escape.</li>
+                <li>Всё, что открывается мышью, должно работать с клавиатуры (Tab / Enter).</li>
+              </ul>
+
+              <h4>CSS-переменные и адаптив</h4>
+              <pre><code>:root {
+  --color-primary: #00d4ff;
+  --radius: 12px;
+}
+.button {
+  background: var(--color-primary);
+  border-radius: var(--radius);
+}
+@media (min-width: 700px) {
+  .card { padding: 24px; }
+}</code></pre>
+
+              <h4>Формы и валидация</h4>
+              <ul>
+                <li>Встроенная валидация браузера: <code>required</code>, <code>type="email"</code>, <code>minlength</code>, <code>pattern</code>.</li>
+                <li>JavaScript-валидация через событие <code>submit</code> и <code>e.preventDefault()</code>.</li>
+                <li>Данные всегда проверяются и на сервере.</li>
+              </ul>
+
+              <button class="lec-read-btn" onclick="toggleLecRead(6)">Отметить лекцию прочитанной</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ЛЕКЦИЯ 7 -->
+        <div class="lec-item" data-lec="7">
+          <div class="lec-head" onclick="toggleLec(this)">
+            <span class="lec-num">07</span>
+            <div class="lec-head-title">
+              <h3>Архитектура, состояние и путь разработчика</h3>
+              <span class="muted small">Однонаправленный поток данных, модули, фреймворки и карьерный рост</span>
+            </div>
+            <span class="lec-chevron">›</span>
+          </div>
+          <div class="lec-body">
+            <div class="lec-inner">
+              <h4>Состояние и однонаправленный поток данных</h4>
+              <p>Состояние (state) — единый источник правды приложения. Поток данных замыкается в цикл:</p>
+              <ol>
+                <li><strong>Action</strong> — событие (клик, ввод, ответ API).</li>
+                <li><strong>Reducer</strong> — чистая функция, принимающая текущее состояние и действие.</li>
+                <li><strong>State</strong> — новое состояние сохраняется в store.</li>
+                <li><strong>View</strong> — интерфейс перерисовывается из состояния.</li>
+              </ol>
+              <p>Три правила: один источник правды, мутации только через действия, reducer — чистая функция.</p>
+
+              <h4>Модули и структура</h4>
+              <p>Проект делят по ответственности: <code>store</code> (состояние), <code>reducer</code> (логика), <code>actions</code> (действия), <code>view</code> (отображение), <code>api</code> (сеть), <code>utils</code> (утилиты). Зависимости направлены внутрь: view → store → domain.</p>
+
+              <h4>Фреймворки и карьера</h4>
+              <p>После уверенных основ HTML, CSS и JS переходят к React, Vue, Angular или Svelte. Далее — TypeScript, сборка (Vite), тесты и архитектура. Карьерные ступени: Junior → Middle → Senior → Lead / Architect.</p>
+
+              <button class="lec-read-btn" onclick="toggleLecRead(7)">Отметить лекцию прочитанной</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ТЕСТ -->
+  <section id="test" class="section">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">06 · ПРОВЕРКА ЗНАНИЙ</span>
         <h2>Легкий <span class="grad-text">тест</span></h2>
         <p class="lead">Проверьте свои базовые знания по фронтенду. Всего 5 вопросов.</p>
       </div>
@@ -249,10 +787,10 @@
   </section>
 
   <!-- ПЛАН НА 90 ДНЕЙ -->
-  <section id="plan" class="section">
+  <section id="plan" class="section bg-darker">
     <div class="wrap">
       <div class="head reveal">
-        <span class="eyebrow">06 · ТРАЕКТОРИЯ</span>
+        <span class="eyebrow">07 · ТРАЕКТОРИЯ</span>
         <h2>Твои первые <span class="grad-text">90 дней</span></h2>
         <p class="lead">От основ до первого оффера. Отмечайте выполненные шаги, чтобы видеть прогресс.</p>
       </div>
